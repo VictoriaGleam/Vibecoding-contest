@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Life Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="phone">
+
+  <div class="screen" id="screen">
+
+    <!-- ========== DASHBOARD ========== -->
+    <div id="dashboard">
+
+      <div class="header">
+        <div class="title">Hem</div>
+        <div class="avatar">VR</div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">För dig</div>
+        <div class="tab">Favoriter</div>
+      </div>
+
+      <div class="card row">
+        <div>🇸🇪 OMXS30</div>
+        <div class="pos">+0,14%</div>
+      </div>
+
+      <div class="card row">
+        <div>🇺🇸 NASDAQ</div>
+        <div class="neg">-1,20%</div>
+      </div>
+
+      <div class="card">
+
+        <div class="row">
+          <div class="risk-header">
+            <div>AI LIVSRISK</div>
+            <div id="riskInfoBtn" class="info-circle-small">?</div>
+          </div>
+          <div class="risk" id="riskValue">42</div>
+        </div>
+
+        <div id="riskTooltip" class="risk-tooltip hidden">
+          Din nuvarande AI‑beräknade livsrisk
+        </div>
+
+        <div id="riskStatus">Status: Stabil</div>
+
+        <div class="bullet-list" id="riskFactors">
+          • Jobbbyte planerat<br>
+          • Bolåneexponering<br>
+          • Marknadsvolatilitet
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">AI-rekommendation</div>
+        <p id="aiAdvice">Minska teknikexponering inför planerat bostadsköp.</p>
+      </div>
+
+      <!-- GRAF + INFO-IKON -->
+      <div class="chart-info">
+        <div class="chart-label">AI‑prognos: framtida livsrisk</div>
+        <div id="infoBtn" class="info-circle">?</div>
+      </div>
+
+      <div class="chart-wrapper">
+        <canvas id="miniChart" width="350" height="120"></canvas>
+        <div id="chartTooltip" class="chart-tooltip hidden"></div>
+      </div>
+
+    </div>
+
+    <!-- ========== TIMELINE ========== -->
+    <div id="timeline" class="hidden">
+
+      <div class="header">
+        <div class="title">Livshändelser</div>
+      </div>
+
+      <div class="add-event-box">
+        <input id="eventInput" placeholder="Lägg till livshändelse... t.ex. Köpa lägenhet 2027">
+        <button id="addEventBtn">+</button>
+      </div>
+
+      <div id="eventList"></div>
+
+      <div class="card">
+        <div class="card-title">AI påverkan</div>
+        <p id="aiImpact">Analyserar...</p>
+      </div>
+
+    </div>
+
+    <!-- ========== SCENARIO ========== -->
+    <div id="scenario" class="hidden">
+
+      <div class="header">
+        <div class="title">Scenario simulator</div>
+      </div>
+
+      <div class="scenario-tag">Marknadskrasch −25%</div>
+      <div class="scenario-tag">Ränta +2%</div>
+      <div class="scenario-tag">Jobbförlust</div>
+      <div class="scenario-tag">Barnkostnader</div>
+
+      <div class="card">
+        <div class="card-title">Resultat</div>
+        <p>Portfölj överlevnad: 7,8 år</p>
+        <p>Risknivå: Hög</p>
+      </div>
+
+    </div>
+
+    <!-- ========== ANALYS ========== -->
+    <div id="analysis" class="hidden">
+
+      <div class="header">
+        <div class="title">AI analys</div>
+      </div>
+
+      <div class="card">
+        <p>Händelse: Köpa lägenhet</p>
+        <p class="neg">Riskökning: +18%</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <div class="nav">
+
+    <div class="nav-item active" onclick="show('dashboard', this)">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/home.png">
+      <span>Hem</span>
+    </div>
+
+    <div class="nav-item" onclick="show('timeline', this)">
+      <img src="https://img.icons8.com/ios-filled/50/9ca3af/time-machine.png">
+      <span>Liv</span>
+    </div>
+
+    <div class="nav-item" onclick="show('scenario', this)">
+      <img src="https://img.icons8.com/ios-filled/50/9ca3af/line-chart.png">
+      <span>Scenario</span>
+    </div>
+
+    <div class="nav-item" onclick="show('analysis', this)">
+      <img src="https://img.icons8.com/ios-filled/50/9ca3af/artificial-intelligence.png">
+      <span>AI</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ========== POPUP: GRAFINFO ========== -->
+<div id="infoModal" class="center-modal hidden">
+  <div class="center-modal-content">
+    <h2>AI‑förklaring</h2>
+
+    <p>
+      Grafen visar hur dina livshändelser påverkar din framtida livsrisk.
+      Ju fler händelser med hög påverkan, desto brantare trend.
+      Lägg till eller ta bort händelser för att se grafen förändras i realtid.
+    </p>
+
+    <button id="closeModal" class="center-modal-btn">Stäng</button>
+  </div>
+</div>
+
+<!-- ========== POPUP: RISKVÄRDE ========== -->
+<div id="riskExplainModal" class="center-modal hidden">
+  <div class="center-modal-content">
+    <h2>Vad betyder 42?</h2>
+
+    <p>
+      Detta är din nuvarande AI‑beräknade livsrisk.  
+      Värdet baseras på dina livshändelser och deras påverkan.  
+      Ju fler händelser med hög påverkan, desto högre riskvärde.
+    </p>
+
+    <p style="margin-top: 12px; opacity: 0.8;">
+      <strong>Färgkodning:</strong><br>
+      <span style="color:#7cff9c;">0–30 = Låg risk</span><br>
+      <span style="color:#ffe680;">30–60 = Stabil/medel</span><br>
+      <span style="color:#ff6b8a;">60–100 = Hög risk</span>
+    </p>
+
+    <button id="closeRiskExplain" class="center-modal-btn">Stäng</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
